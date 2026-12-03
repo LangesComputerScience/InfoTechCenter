@@ -1,6 +1,7 @@
 
 import tkinter as tk
 from tkinter import messagebox
+from datetime import datetime
 
 # ==========================================
 # LANGE MOBILE - PASSENGER WELCOME SYSTEM
@@ -9,20 +10,40 @@ from tkinter import messagebox
 # Create the main application window
 window = tk.Tk()
 
-# Window settings
 window.title("Lange Mobile - Welcome Screen")
 window.geometry("800x480")
 window.configure(bg="#101923")
-
-# Prevent window resizing
 window.resizable(False, False)
+
+
+# ==========================================
+# LIVE CLOCK FUNCTION
+# ==========================================
+
+def update_clock():
+
+    # Get the current date and time
+    current_time = datetime.now()
+
+    # Format the time (12-hour format)
+    time_string = current_time.strftime("%I:%M:%S %p")
+
+    # Format the date
+    date_string = current_time.strftime("%A, %B %d, %Y")
+
+    # Update the clock labels
+    clock_label.config(text=time_string)
+    date_label.config(text=date_string)
+
+    # Run this function again after 1000 milliseconds
+    window.after(1000, update_clock)
 
 
 # ==========================================
 # WELCOME SCREEN
 # ==========================================
 
-# Main heading
+# Application heading
 title = tk.Label(
     window,
     text="LANGE MOBILE",
@@ -30,10 +51,43 @@ title = tk.Label(
     fg="#7DD3FC",
     bg="#101923"
 )
-title.pack(pady=(25, 5))
+title.pack(pady=(20, 5))
 
 
-# Welcome message
+# ==========================================
+# CLOCK DISPLAY
+# ==========================================
+
+# Time display
+clock_label = tk.Label(
+    window,
+    text="",
+    font=("Arial", 32, "bold"),
+    fg="#7DD3FC",
+    bg="#101923"
+)
+clock_label.pack(pady=5)
+
+
+# Date display
+date_label = tk.Label(
+    window,
+    text="",
+    font=("Arial", 14),
+    fg="white",
+    bg="#101923"
+)
+date_label.pack(pady=5)
+
+
+# Start the clock
+update_clock()
+
+
+# ==========================================
+# WELCOME MESSAGE
+# ==========================================
+
 welcome = tk.Label(
     window,
     text="WELCOME ABOARD!",
@@ -41,7 +95,7 @@ welcome = tk.Label(
     fg="white",
     bg="#101923"
 )
-welcome.pack(pady=20)
+welcome.pack(pady=15)
 
 
 # Vehicle name
@@ -63,21 +117,20 @@ instructions = tk.Label(
     fg="white",
     bg="#101923"
 )
-instructions.pack(pady=(25, 10))
+instructions.pack(pady=(15, 5))
 
 
 # ==========================================
 # PASSENGER NAME INPUT
 # ==========================================
 
-# Create an input field
 name_entry = tk.Entry(
     window,
     font=("Arial", 18),
     justify="center",
     width=25
 )
-name_entry.pack(pady=10)
+name_entry.pack(pady=5)
 
 
 # ==========================================
@@ -86,7 +139,7 @@ name_entry.pack(pady=10)
 
 def welcome_passenger():
 
-    # Get the passenger's name
+    # Get passenger's name
     passenger_name = name_entry.get().strip()
 
     # Check whether a name was entered
@@ -110,7 +163,6 @@ def welcome_passenger():
 # BUTTONS
 # ==========================================
 
-# Welcome button
 welcome_button = tk.Button(
     window,
     text="WELCOME",
@@ -122,10 +174,9 @@ welcome_button = tk.Button(
     width=15,
     command=welcome_passenger
 )
-welcome_button.pack(pady=15)
+welcome_button.pack(pady=10)
 
 
-# Exit button
 exit_button = tk.Button(
     window,
     text="EXIT",
@@ -144,6 +195,4 @@ exit_button.pack(pady=5)
 # START APPLICATION
 # ==========================================
 
-# Keep the application window running
 window.mainloop()
-
