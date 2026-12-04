@@ -3,14 +3,14 @@ import tkinter as tk
 from datetime import datetime
 
 # ==========================================
-# INFOTECHCENTER V.1.1
+# INFOTECHCENTER V.1.2
 # AUTOMOTIVE INFOTAINMENT SYSTEM
 # ==========================================
 
 # Create main application window
 window = tk.Tk()
 
-window.title("InfoTechCenter V.1.1")
+window.title("InfoTechCenter V.1.2")
 window.geometry("800x480")
 window.configure(bg="#101923")
 window.resizable(False, False)
@@ -24,6 +24,8 @@ BACKGROUND = "#101923"
 BLUE = "#7DD3FC"
 WHITE = "#FFFFFF"
 GRAY = "#94A3B8"
+GREEN = "#22C55E"
+YELLOW = "#FACC15"
 
 
 # ==========================================
@@ -44,12 +46,12 @@ boot_title = tk.Label(
     fg=BLUE,
     bg=BACKGROUND
 )
-boot_title.pack(pady=(110, 10))
+boot_title.pack(pady=(90, 10))
 
 
 boot_version = tk.Label(
     boot_frame,
-    text="V.1.1",
+    text="V.1.2",
     font=("Arial", 14),
     fg=GRAY,
     bg=BACKGROUND
@@ -64,10 +66,10 @@ boot_message = tk.Label(
     fg=WHITE,
     bg=BACKGROUND
 )
-boot_message.pack(pady=35)
+boot_message.pack(pady=30)
 
 
-# Boot progress bar
+# Progress bar
 progress_bar = tk.Canvas(
     boot_frame,
     width=400,
@@ -104,10 +106,8 @@ def boot_system():
 
     global boot_progress
 
-    # Increase boot progress
     boot_progress += 2
 
-    # Calculate progress bar width
     bar_width = 400 * boot_progress / 100
 
     progress_bar.coords(
@@ -115,20 +115,94 @@ def boot_system():
         0, 0, bar_width, 12
     )
 
-    # Update percentage
     boot_percent.config(
         text=f"{boot_progress}%"
     )
 
-    # Check whether boot is complete
     if boot_progress < 100:
 
         window.after(50, boot_system)
 
     else:
 
-        # Wait briefly before showing welcome screen
-        window.after(500, show_welcome_screen)
+        boot_message.config(
+            text="CHECKING SAFETY SYSTEMS..."
+        )
+
+        window.after(1500, show_seatbelt_reminder)
+
+
+# ==========================================
+# SEATBELT SAFETY REMINDER
+# ==========================================
+
+def show_seatbelt_reminder():
+
+    # Clear boot screen
+    boot_frame.destroy()
+
+    # Create safety reminder screen
+    safety_frame = tk.Frame(
+        window,
+        bg=BACKGROUND
+    )
+    safety_frame.pack(fill="both", expand=True)
+
+    # System heading
+    heading = tk.Label(
+        safety_frame,
+        text="INFOTECHCENTER",
+        font=("Arial", 22, "bold"),
+        fg=BLUE,
+        bg=BACKGROUND
+    )
+    heading.pack(pady=(65, 15))
+
+    # Safety icon
+    safety_icon = tk.Label(
+        safety_frame,
+        text="!",
+        font=("Arial", 55, "bold"),
+        fg=YELLOW,
+        bg=BACKGROUND
+    )
+    safety_icon.pack(pady=5)
+
+    # Safety heading
+    safety_title = tk.Label(
+        safety_frame,
+        text="SAFETY REMINDER",
+        font=("Arial", 25, "bold"),
+        fg=YELLOW,
+        bg=BACKGROUND
+    )
+    safety_title.pack(pady=10)
+
+    # Seatbelt reminder
+    safety_message = tk.Label(
+        safety_frame,
+        text="PLEASE FASTEN YOUR SEATBELT!",
+        font=("Arial", 24, "bold"),
+        fg=WHITE,
+        bg=BACKGROUND
+    )
+    safety_message.pack(pady=15)
+
+    # Additional message
+    safety_subtitle = tk.Label(
+        safety_frame,
+        text="Your safety is important. Enjoy the journey!",
+        font=("Arial", 15),
+        fg=GRAY,
+        bg=BACKGROUND
+    )
+    safety_subtitle.pack(pady=5)
+
+    # Continue automatically after 4 seconds
+    window.after(
+        4000,
+        lambda: show_welcome_screen(safety_frame)
+    )
 
 
 # ==========================================
@@ -145,7 +219,6 @@ def update_clock():
     clock_label.config(text=time_string)
     date_label.config(text=date_string)
 
-    # Update every second
     window.after(1000, update_clock)
 
 
@@ -153,10 +226,10 @@ def update_clock():
 # WELCOME SCREEN
 # ==========================================
 
-def show_welcome_screen():
+def show_welcome_screen(previous_frame):
 
-    # Remove boot screen
-    boot_frame.destroy()
+    # Remove safety reminder
+    previous_frame.destroy()
 
     # Create welcome screen
     welcome_frame = tk.Frame(
@@ -175,10 +248,10 @@ def show_welcome_screen():
     )
     title.pack(pady=(25, 5))
 
-    # Version number
+    # Version
     version = tk.Label(
         welcome_frame,
-        text="V.1.1",
+        text="V.1.2",
         font=("Arial", 12),
         fg=GRAY,
         bg=BACKGROUND
@@ -243,12 +316,12 @@ def show_welcome_screen():
     )
     exit_button.pack(side="bottom", pady=20)
 
-    # Start live clock
+    # Start clock
     update_clock()
 
 
 # ==========================================
-# START SYSTEM
+# START APPLICATION
 # ==========================================
 
 # Begin boot sequence
