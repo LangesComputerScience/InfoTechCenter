@@ -1,16 +1,16 @@
 
 import tkinter as tk
-from tkinter import messagebox
 from datetime import datetime
 
 # ==========================================
-# LANGE MOBILE - PASSENGER WELCOME SYSTEM
+# INFOTECHCENTER V.1.1
+# AUTOMOTIVE WELCOME SYSTEM
 # ==========================================
 
 # Create the main application window
 window = tk.Tk()
 
-window.title("Lange Mobile - Welcome Screen")
+window.title("InfoTechCenter V.1.1")
 window.geometry("800x480")
 window.configure(bg="#101923")
 window.resizable(False, False)
@@ -35,45 +35,57 @@ def update_clock():
     clock_label.config(text=time_string)
     date_label.config(text=date_string)
 
-    # Run this function again after 1000 milliseconds
+    # Update clock every second
     window.after(1000, update_clock)
 
 
 # ==========================================
-# WELCOME SCREEN
+# APPLICATION HEADING
 # ==========================================
 
-# Application heading
 title = tk.Label(
     window,
-    text="LANGE MOBILE",
+    text="INFOTECHCENTER",
     font=("Arial", 16, "bold"),
     fg="#7DD3FC",
     bg="#101923"
 )
-title.pack(pady=(20, 5))
+title.pack(pady=(35, 5))
+
+
+# ==========================================
+# VERSION NUMBER
+# ==========================================
+
+version = tk.Label(
+    window,
+    text="V.1.1",
+    font=("Arial", 12),
+    fg="#94A3B8",
+    bg="#101923"
+)
+version.pack(pady=2)
 
 
 # ==========================================
 # CLOCK DISPLAY
 # ==========================================
 
-# Time display
 clock_label = tk.Label(
     window,
     text="",
-    font=("Arial", 32, "bold"),
+    font=("Arial", 38, "bold"),
     fg="#7DD3FC",
     bg="#101923"
 )
-clock_label.pack(pady=5)
+clock_label.pack(pady=15)
 
 
 # Date display
 date_label = tk.Label(
     window,
     text="",
-    font=("Arial", 14),
+    font=("Arial", 15),
     fg="white",
     bg="#101923"
 )
@@ -91,91 +103,27 @@ update_clock()
 welcome = tk.Label(
     window,
     text="WELCOME ABOARD!",
-    font=("Arial", 34, "bold"),
+    font=("Arial", 36, "bold"),
     fg="white",
     bg="#101923"
 )
-welcome.pack(pady=15)
+welcome.pack(pady=35)
 
 
-# Vehicle name
-vehicle = tk.Label(
+# Welcome subtitle
+message = tk.Label(
     window,
-    text="Brad's Ride",
-    font=("Arial", 24),
+    text="We're glad you're here. Enjoy the journey!",
+    font=("Arial", 17),
     fg="#7DD3FC",
     bg="#101923"
 )
-vehicle.pack(pady=5)
-
-
-# Passenger instructions
-instructions = tk.Label(
-    window,
-    text="Please enter your name below:",
-    font=("Arial", 16),
-    fg="white",
-    bg="#101923"
-)
-instructions.pack(pady=(15, 5))
+message.pack(pady=5)
 
 
 # ==========================================
-# PASSENGER NAME INPUT
+# EXIT BUTTON
 # ==========================================
-
-name_entry = tk.Entry(
-    window,
-    font=("Arial", 18),
-    justify="center",
-    width=25
-)
-name_entry.pack(pady=5)
-
-
-# ==========================================
-# WELCOME BUTTON FUNCTION
-# ==========================================
-
-def welcome_passenger():
-
-    # Get passenger's name
-    passenger_name = name_entry.get().strip()
-
-    # Check whether a name was entered
-    if passenger_name == "":
-        messagebox.showwarning(
-            "Missing Name",
-            "Please enter your name!"
-        )
-        return
-
-    # Display personalized welcome
-    messagebox.showinfo(
-        "Welcome!",
-        f"Welcome aboard, {passenger_name}!\n\n"
-        "We're glad you're riding with us.\n"
-        "Sit back, relax, and enjoy the ride!"
-    )
-
-
-# ==========================================
-# BUTTONS
-# ==========================================
-
-welcome_button = tk.Button(
-    window,
-    text="WELCOME",
-    font=("Arial", 16, "bold"),
-    fg="white",
-    bg="#1677A8",
-    activebackground="#2196C8",
-    activeforeground="white",
-    width=15,
-    command=welcome_passenger
-)
-welcome_button.pack(pady=10)
-
 
 exit_button = tk.Button(
     window,
@@ -188,7 +136,7 @@ exit_button = tk.Button(
     width=10,
     command=window.destroy
 )
-exit_button.pack(pady=5)
+exit_button.pack(side="bottom", pady=20)
 
 
 # ==========================================
