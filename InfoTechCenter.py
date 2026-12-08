@@ -3,17 +3,20 @@ import tkinter as tk
 import math
 
 # -----------------------------------------
-# INFOTECHCENTER V.1.1 - FUEL SYSTEM
+# INFOTECHCENTER V1.2
+# GASOLINE BRANCH - FUEL INFORMATION
 # -----------------------------------------
 
-# Window setup
 window = tk.Tk()
-window.title("InfoTechCenter V.1.1 - Fuel")
-window.geometry("800x480")
+window.title("InfoTechCenter V1.2 - Gasoline")
+window.geometry("800x520")
 window.resizable(False, False)
 window.configure(bg="#101923")
 
-# Colors
+# -----------------------------------------
+# COLORS
+# -----------------------------------------
+
 BACKGROUND = "#101923"
 BLUE = "#7DD3FC"
 WHITE = "#FFFFFF"
@@ -21,9 +24,15 @@ GRAY = "#94A3B8"
 DARK_GRAY = "#344454"
 GREEN = "#4ADE80"
 
-# Simulated fuel level
-fuel_level = 68
+# -----------------------------------------
+# FUEL INFORMATION
+# -----------------------------------------
 
+fuel_level = 68
+tank_capacity = 24.0
+
+# Calculate estimated gallons remaining
+gallons_remaining = (fuel_level / 100) * tank_capacity
 
 # -----------------------------------------
 # HEADER
@@ -40,13 +49,12 @@ header.pack(pady=(12, 0))
 
 version = tk.Label(
     window,
-    text="V.1.1  |  FUEL SYSTEM",
+    text="V1.2  |  GASOLINE SYSTEM",
     font=("Arial", 10),
     fg=BLUE,
     bg=BACKGROUND
 )
 version.pack(pady=(0, 8))
-
 
 # -----------------------------------------
 # STATUS MESSAGE
@@ -61,26 +69,24 @@ status = tk.Label(
 )
 status.pack(pady=5)
 
-
 # -----------------------------------------
-# FUEL GAUGE CANVAS
+# FUEL GAUGE
 # -----------------------------------------
 
 gauge = tk.Canvas(
     window,
     width=800,
-    height=290,
+    height=250,
     bg=BACKGROUND,
     highlightthickness=0
 )
 gauge.pack()
 
-# Gauge dimensions
 center_x = 400
-center_y = 235
-radius = 175
+center_y = 215
+radius = 155
 
-# Draw background gauge arc
+# Background gauge arc
 gauge.create_arc(
     center_x - radius,
     center_y - radius,
@@ -93,7 +99,7 @@ gauge.create_arc(
     width=18
 )
 
-# Draw fuel level arc
+# Fuel level arc
 gauge.create_arc(
     center_x - radius,
     center_y - radius,
@@ -106,7 +112,7 @@ gauge.create_arc(
     width=18
 )
 
-# Draw gauge tick marks
+# Gauge tick marks
 for i in range(0, 11):
 
     percentage = i * 10
@@ -127,9 +133,9 @@ for i in range(0, 11):
         width=2
     )
 
-# Gauge labels
+# Empty and full labels
 gauge.create_text(
-    center_x - 200,
+    center_x - 180,
     center_y + 12,
     text="E",
     font=("Arial", 17, "bold"),
@@ -137,7 +143,7 @@ gauge.create_text(
 )
 
 gauge.create_text(
-    center_x + 200,
+    center_x + 180,
     center_y + 12,
     text="F",
     font=("Arial", 17, "bold"),
@@ -161,10 +167,10 @@ gauge.create_text(
     fill=GRAY
 )
 
-# Fuel gauge needle
+# Gauge needle
 needle_angle = math.radians(180 - fuel_level * 1.8)
 
-needle_length = 125
+needle_length = 110
 
 needle_x = center_x + needle_length * math.cos(needle_angle)
 needle_y = center_y - needle_length * math.sin(needle_angle)
@@ -178,7 +184,7 @@ gauge.create_line(
     width=4
 )
 
-# Center needle cap
+# Needle center
 gauge.create_oval(
     center_x - 9,
     center_y - 9,
@@ -189,20 +195,45 @@ gauge.create_oval(
     width=2
 )
 
-
 # -----------------------------------------
-# FUEL STATUS
+# FUEL INFORMATION DISPLAY
 # -----------------------------------------
 
-fuel_status = tk.Label(
+info_frame = tk.Frame(
     window,
-    text="FUEL LEVEL: GOOD",
-    font=("Arial", 12, "bold"),
+    bg=BACKGROUND
+)
+info_frame.pack(pady=(0, 5))
+
+# Tank capacity
+capacity_label = tk.Label(
+    info_frame,
+    text=f"TANK CAPACITY: {tank_capacity:.1f} GALLONS",
+    font=("Arial", 11, "bold"),
+    fg=GRAY,
+    bg=BACKGROUND
+)
+capacity_label.pack()
+
+# Estimated gallons remaining
+remaining_label = tk.Label(
+    info_frame,
+    text=f"ESTIMATED FUEL REMAINING: {gallons_remaining:.2f} GALLONS",
+    font=("Arial", 15, "bold"),
     fg=GREEN,
     bg=BACKGROUND
 )
-fuel_status.pack(pady=(0, 5))
+remaining_label.pack(pady=5)
 
+# Fuel condition
+fuel_status = tk.Label(
+    info_frame,
+    text="FUEL STATUS: GOOD",
+    font=("Arial", 11, "bold"),
+    fg=GREEN,
+    bg=BACKGROUND
+)
+fuel_status.pack()
 
 # -----------------------------------------
 # EXIT BUTTON
@@ -220,19 +251,18 @@ exit_button = tk.Button(
     width=12,
     command=window.destroy
 )
-exit_button.pack(pady=5)
-
+exit_button.pack(pady=8)
 
 # -----------------------------------------
-# SIMULATED FUEL CHECK
+# FUEL CHECK COMPLETE
 # -----------------------------------------
 
 def complete_fuel_check():
-    status.config(text="FUEL LEVEL CHECK COMPLETE")
-
+    status.config(
+        text="FUEL LEVEL CHECK COMPLETE"
+    )
 
 window.after(1800, complete_fuel_check)
-
 
 # -----------------------------------------
 # START PROGRAM
